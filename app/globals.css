@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Sri Venkateshwara Poultry Farm — design tokens.
+
+   Warm farm palette: green + yellow on cream.
+   Tailwind v4 reads tokens from @theme and generates matching
+   utilities automatically, e.g. `--color-farm` gives you
+   `bg-farm` / `text-farm` / `border-farm`.
+------------------------------------------------------------------- */
+@theme {
+  /* Greens */
+  --color-farm: #4d7c3a; /* primary farm green */
+  --color-farm-light: #6fa54e; /* lighter leaf green */
+  --color-forest: #2f5233; /* deep forest green — headings, dark UI */
+  --color-forest-deep: #1f3a22; /* darkest green */
+
+  /* Yellows */
+  --color-yolk: #f5c542; /* egg-yolk yellow — primary accent */
+  --color-sun: #ffd23f; /* warm sunny yellow */
+  --color-amber: #f0a830; /* golden-hour amber */
+
+  /* Neutrals */
+  --color-cream: #fffdf5; /* page background */
+  --color-cream-deep: #f7f1e1; /* deeper cream — cards */
+  --color-shell: #f6efe0; /* eggshell white */
+  --color-ink: #24331d; /* main text — dark green-brown */
+  --color-ink-soft: #55603f; /* muted text */
+
+  /* Fonts (wired from next/font in layout.tsx) */
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-nunito), system-ui, -apple-system, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   Base document styles
+------------------------------------------------------------------- */
+html {
+  /* Lenis drives smooth scrolling via JS — deliberately NOT setting
+     scroll-behavior here (Next 16 no longer forces it either). */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background-color: var(--color-yolk);
+  color: var(--color-forest-deep);
+}
+
+/* ------------------------------------------------------------------
+   Lenis smooth-scroll (recommended base styles)
+   https://github.com/darkroomengineering/lenis
+------------------------------------------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   Motion preferences — honour users who ask for less motion.
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Small shared helpers
+------------------------------------------------------------------- */
+/* Hide scrollbars on horizontal option rows while keeping them scrollable. */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* A soft, sun-warmed radial glow used behind hero content. */
+.sun-glow {
+  background: radial-gradient(
+    60% 60% at 50% 40%,
+    rgba(255, 210, 63, 0.35) 0%,
+    rgba(255, 210, 63, 0) 70%
+  );
+}
